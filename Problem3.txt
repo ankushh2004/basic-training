@@ -1,0 +1,39 @@
+// Problem 3: Complete the flatten function that takes a JS Object, returns a JS Object in flatten format (compressed)
+function flatten(unflatObject) {
+  const result= {};
+  
+  function helper(obj,parent){
+    for(let key in obj){
+      const newKey= parent ? `${parent}.${key}` : key ;
+      const value = obj[key];
+      
+      // Cases for value
+      
+      // when object
+      if(value!==null && typeof value=== 'object' && !Array.isArray(value)){
+       helper(value, newKey)
+      }
+      //when array
+      else if(Array.isArray(value)){
+        for(let i=0; i< value.length; i++){
+          const arrKey= `${newKey}.${i}`;
+          if(value[i] !== null && typeof value[i] === 'object'){
+            helper(value[i],arrKey)
+          }
+          else{
+            result[arrKey]= value[i]
+          }
+        }
+      }
+      // when primitive type
+      else{
+        result[newKey]= value;
+      }
+      
+      
+    }
+  }
+  
+  helper(unflatObject,"")
+  return result;
+}
